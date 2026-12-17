@@ -1,0 +1,11 @@
+---
+import { requestUrl, tours } from '../data/travel';
+const { featured = false } = Astro.props;
+---
+<div class="tour-grid">{(featured ? tours.slice(0, 3) : tours).map(tour =>
+  <article class="tour-card">
+    {tour.image && <img src={'/images/tour-' + tour.image + '.webp'} width="768" height="512" loading="lazy" alt="" />}
+    <div class="tour-body"><small>{tour.duration}</small><h3>{tour.title}</h3><p>{tour.route}</p>
+      <a href={requestUrl(tour.title)} aria-label={'Richiedi il tour ' + tour.title}>Richiedi il tour <span aria-hidden="true">↗</span></a></div>
+  </article>
+)}</div>

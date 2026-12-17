@@ -1,0 +1,11 @@
+---
+import Site from '../layouts/Site.astro';
+import Vito from '../components/Vito.astro';
+import { requestUrl } from '../data/travel';
+const vehicles = [['Berlina', 'Fino a 3 passeggeri · 2 valigie grandi'], ['Van', '7–8 passeggeri · 7–8 valigie grandi'], ['Bus per gruppi', '22 posti · Delegazioni e cerimonie'], ['Bus Gran Turismo', '55 posti · Escursioni e grandi gruppi']];
+---
+<Site title="Flotta NCC a Bari, van e bus per gruppi | Transfer Turino" description="Scopri le opzioni di trasporto da Bari, dalla berlina al van e ai bus per gruppi.">
+  <section class="page"><h1>La flotta</h1><div class="split"><figure><Vito/><figcaption>Mercedes-Benz Vito Tourer 2026 · Immagine illustrativa</figcaption></figure><div><h2>Spazio per il tuo viaggio</h2><p>Per un transfer in famiglia, indica quante persone viaggiano e quanti bagagli porterete. Per matrimoni e congressi, possiamo organizzare più corse tra hotel e sede dell’evento.</p></div></div>
+    <h2>Veicoli e capienze</h2><div class="catalog">{vehicles.map(([name,detail]) => <a href={requestUrl(name)}><strong>{name}</strong><span>{detail}</span><b aria-hidden="true">↗</b></a>)}</div>
+  </section>
+</Site>

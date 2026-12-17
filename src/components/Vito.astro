@@ -1,0 +1,4 @@
+---
+const { hero = false } = Astro.props;
+---
+<img class={hero ? 'scene' : 'fleet-photo'} src="/images/vito-2026.webp" srcset="/images/vito-2026-small.webp 800w, /images/vito-2026.webp 1672w" sizes={hero ? '(max-width: 700px) 100vw, 76vw' : '(max-width: 700px) 100vw, 60vw'} width="1672" height="941" loading={hero ? 'eager' : 'lazy'} fetchpriority={hero ? 'high' : 'auto'} alt="Illustrazione del Mercedes-Benz Vito Tourer 2026 nero sul lungomare di Bari."/>

@@ -1,0 +1,58 @@
+---
+import Site from '../layouts/Site.astro';
+import { email, phone, whatsapp } from '../data/travel';
+const faq = [
+  ['Dove incontro il conducente in aeroporto?', 'Dopo avere ritirato i bagagli, raggiungi l’area arrivi. Il conducente ti aspetta con il cartello nominativo concordato.'],
+  ['E se il volo arriva in ritardo?', 'Indica il numero del volo nella richiesta. Transfer Turino segue l’atterraggio e adegua l’orario di accoglienza.'],
+  ['Posso richiedere un seggiolino?', 'Sì. Indica l’età del bambino e la necessità del seggiolino prima della conferma.'],
+  ['Come viene definito il prezzo?', 'La tariffa viene concordata prima della prenotazione in base al tragitto e al servizio. Puoi pagare in contanti o con carta a bordo.'],
+];
+---
+<Site title="Contatti e preventivo NCC Bari | Transfer Turino" description="Chiedi disponibilità per un transfer indicando data, orario, passeggeri e percorso. Contatta Transfer Turino per telefono, email o WhatsApp.">
+  <section class="page"><h1>Contatti e preventivi</h1><p class="lead">Comunicaci quando arrivi e dove vuoi andare. Ti risponderemo con disponibilità e tariffa per il tuo viaggio.</p>
+    <div class="contact-grid"><div id="preventivo">
+      <h2>Il tuo viaggio</h2>
+      <form data-quote data-whatsapp={whatsapp} hidden>
+        <div class="fields">
+          <label class="wide">Servizio o itinerario<input name="servizio" placeholder="Es. transfer aeroporto" maxlength="120"/></label>
+          <label>Partenza da<input name="partenza" required maxlength="160" placeholder="Aeroporto, hotel o indirizzo"/></label>
+          <label>Arrivo a<input name="arrivo" required maxlength="160" placeholder="Località o indirizzo"/></label>
+          <label>Data<input type="date" name="data" required/></label>
+          <label>Ora locale<input type="time" name="ora" required/></label>
+          <label>Passeggeri<input type="number" min="1" step="1" name="passeggeri" value="1" required/></label>
+          <label>Nome e cognome<input name="nome" autocomplete="name" required maxlength="100"/></label>
+          <label>Telefono<input type="tel" name="telefono" autocomplete="tel" maxlength="40"/></label>
+          <label>Email (facoltativa)<input type="email" name="email" autocomplete="email" maxlength="160"/></label>
+          <label class="wide">Note (facoltative)<textarea name="note" rows="3" maxlength="600" placeholder="Numero del volo, bagagli, seggiolino…"></textarea></label>
+        </div>
+        <label class="consent"><input type="checkbox" required/><span>Ho letto l’<a href="https://www.transferturino.it/privacy-policy/" target="_blank" rel="noopener">informativa privacy</a> e acconsento all’utilizzo dei dati per questa richiesta.</span></label>
+        <button class="cta" type="submit">Continua su WhatsApp ↗</button><p class="form-help">Si aprirà un messaggio con i dati inseriti. Potrai rileggerlo e inviarlo a Transfer Turino.</p>
+      </form>
+      <noscript><p>Per richiedere il preventivo, <a href={whatsapp}>scrivi su WhatsApp</a> oppure usa il modulo aziendale.</p></noscript>
+      <p class="alt-form"><a href="https://www.transferturino.it/contatti/">Preferisci il modulo aziendale? Invia la richiesta dal sito attuale ↗</a></p>
+    </div><aside><h2>Contatti diretti</h2><p>Bari, Puglia · Assistenza 24 ore</p><a href={'tel:'+phone}>+39 334 306 35 82</a><a href={'mailto:'+email}>{email}</a><a href={whatsapp}>Scrivi su WhatsApp ↗</a>
+      <h2>Domande frequenti</h2>{faq.map(([q,a]) => <details class="faq"><summary>{q}</summary><p>{a}</p></details>)}</aside></div>
+  </section>
+</Site>
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[data-quote]');
+  if (form) {
+    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+    field('servizio').value = (new URLSearchParams(location.search).get('servizio') ?? '').slice(0,120);
+    const now = new Date();
+    field('data').min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const labels = [['servizio','Servizio'],['partenza','Partenza'],['arrivo','Arrivo'],['data','Data'],['ora','Ora'],['passeggeri','Passeggeri'],['nome','Nome'],['telefono','Telefono'],['email','Email'],['note','Note']];
+      const lines = ['Buongiorno, vorrei un preventivo NCC.'];
+      for (const [name,label] of labels) {
+        const value = field(name).value.trim();
+        if (value) lines.push(label + ': ' + value);
+      }
+      const url = new URL(form.dataset.whatsapp!);
+      url.searchParams.set('text', lines.join('\n'));
+      location.assign(url.href);
+    });
+    form.hidden = false;
+  }
+</script>

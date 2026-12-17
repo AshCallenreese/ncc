@@ -1,0 +1,27 @@
+---
+import '../styles/global.css';
+import { christmas, phone, whatsapp, email } from '../data/travel';
+const { title, description } = Astro.props;
+const links = [['Servizi', '/#servizi'], ['Destinazioni', '/destinazioni/'], ['Flotta', '/flotta/'], ['Chi siamo', '/chi-siamo/'], ['Contatti', '/contatti/']];
+---
+<!doctype html>
+<html lang="it" data-theme={christmas ? 'natale' : 'base'}>
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{title}</title><meta name="description" content={description}/>
+  {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+</head>
+<body class="bg-surface">
+  <a class="skip" href="#contenuto">Vai al contenuto</a>
+  <header class="mast flex items-center justify-between gap-3">
+    <a class="wordmark flex items-center gap-3" href="/" aria-label="Transfer Turino, home"><span class="monogram" aria-hidden="true">T</span><span><small>TRANSFER</small><strong>TURINO</strong></span></a>
+    <nav class="desktop-nav" aria-label="Navigazione principale">{links.map(([label, url]) => <a href={url} aria-current={Astro.url.pathname === url ? 'page' : undefined}>{label}</a>)}</nav>
+    <div class="flex items-center gap-3"><a class="phone" href={'tel:' + phone}>Chiama ora <span aria-hidden="true">↗</span></a>
+    <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Menu mobile">{links.map(([label,url]) => <a href={url}>{label}</a>)}</nav></details></div>
+  </header>
+  <main id="contenuto"><slot/></main>
+  <footer class="footer"><div><a href="/" class="footer-name">Transfer Turino</a><p>Noleggio con conducente · Bari, Puglia</p></div><div><a href={'tel:' + phone}>+39 334 306 35 82</a><a href={'mailto:' + email}>{email}</a><a href={whatsapp}>WhatsApp</a></div><div><a href="/contatti/">Contatti e preventivi</a><a href="https://www.transferturino.it/privacy-policy/">Informativa privacy</a><a href="https://www.transferturino.it/cookie-policy/">Cookie policy</a></div></footer>
+  <script>
+    document.querySelectorAll('.mobile-nav a').forEach(link => link.addEventListener('click', () => link.closest('details')?.removeAttribute('open')));
+  </script>
+</body></html>

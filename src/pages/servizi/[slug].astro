@@ -1,0 +1,13 @@
+---
+import Site from '../../layouts/Site.astro';
+import { services, requestUrl } from '../../data/travel';
+export function getStaticPaths() { return services.map(service => ({ params: { slug: service.slug }, props: { service } })); }
+const { service } = Astro.props;
+---
+<Site title={service.title + ' da Bari | Transfer Turino'} description={service.intro}>
+  <article class="page article"><a class="back" href="/#servizi">← Tutti i servizi</a>
+    <h1>{service.title}</h1><p class="lead">{service.intro}</p>
+    <h2>{service.heading}</h2><p>{service.body}</p><ul class="feature-list">{service.items.map(item => <li>{item}</li>)}</ul>
+    <div class="actions"><a class="cta" href={requestUrl(service.title)}>Richiedi un preventivo ↗</a>{service.slug === 'tour-escursioni' && <a class="secondary" href="/destinazioni/">Esplora gli itinerari →</a>}</div>
+  </article>
+</Site>
